@@ -17,7 +17,7 @@ export default function GalleryGrid({ items, filters = ["All"], onOpenLightbox }
   return (
     <div>
       {filters.length > 1 && (
-        <div className="flex flex-wrap gap-2 mb-6">
+        <div className="flex sm:flex-wrap items-center gap-2 mb-6 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           {filters.map((filter) => {
             const selected = activeFilter === filter;
             return (
@@ -25,7 +25,7 @@ export default function GalleryGrid({ items, filters = ["All"], onOpenLightbox }
                 key={filter}
                 type="button"
                 onClick={() => setActiveFilter(filter)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 ${
+                className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 ${
                   selected
                     ? "bg-amber-900 text-white shadow-sm"
                     : "bg-white text-stone-700 border border-stone-300 hover:border-amber-800 hover:-translate-y-0.5"
@@ -38,7 +38,7 @@ export default function GalleryGrid({ items, filters = ["All"], onOpenLightbox }
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
         {filteredItems.map((item) => {
           const isBroken = Boolean(brokenIds[item.id]);
           const cropClass =
@@ -80,19 +80,19 @@ export default function GalleryGrid({ items, filters = ["All"], onOpenLightbox }
                   </div>
                 )}
 
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-black/75 text-white backdrop-blur-xs">
+                <span className="absolute top-3 left-3 max-w-[85%] truncate px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-black/75 text-white backdrop-blur-xs">
                   {item.category}
                 </span>
 
                 {!isBroken && (
-                  <span className="absolute bottom-3 right-3 p-2 rounded-full bg-white/95 text-stone-900 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+                  <span className="absolute bottom-3 right-3 p-2 rounded-full bg-white/95 text-stone-900 opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 shadow-sm">
                     <Expand className="w-4 h-4" />
                   </span>
                 )}
               </div>
 
               <div className="p-4">
-                <h3 className="font-semibold text-stone-900 group-hover:text-amber-900 transition-colors">
+                <h3 className="text-sm sm:text-base font-semibold text-stone-900 group-hover:text-amber-900 transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-xs text-stone-500 mt-0.5">{item.location}</p>

@@ -12,14 +12,14 @@ export default function Footer() {
   });
 
   return (
-    <footer className="bg-stone-950 text-stone-300 border-t border-stone-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-stone-950 text-stone-300 border-t border-stone-800 pb-16 sm:pb-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
         <div className="space-y-3">
           <h3 className="text-lg font-bold text-white">{STUDIO_CONFIG.brandName}</h3>
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
             {STUDIO_CONFIG.established} • {STUDIO_CONFIG.city}
           </p>
-          <p className="text-sm text-stone-400 leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
             {STUDIO_CONFIG.tagline}
           </p>
           <div className="flex items-center gap-3 pt-1">
@@ -63,7 +63,7 @@ export default function Footer() {
           <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
             Photography & Studio Modules
           </h4>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-2 text-xs sm:text-sm">
             <li>
               <Link to="/" className="hover:text-amber-300 transition">
                 Home
@@ -84,7 +84,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="space-y-3 text-sm">
+        <div className="space-y-3 text-xs sm:text-sm">
           <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
             Visit & Contact Studio
           </h4>
@@ -94,7 +94,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="flex items-start gap-2.5 hover:text-amber-300 transition"
           >
-            <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+            <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <span>{STUDIO_CONFIG.address}</span>
           </a>
           <a
@@ -106,7 +106,7 @@ export default function Footer() {
           </a>
           <a
             href={`mailto:${STUDIO_CONFIG.email}`}
-            className="flex items-center gap-2.5 hover:text-amber-300 transition"
+            className="flex items-center gap-2.5 hover:text-amber-300 transition break-all"
           >
             <Mail className="w-4 h-4 text-amber-400 shrink-0" />
             <span>{STUDIO_CONFIG.email}</span>
@@ -123,10 +123,11 @@ export default function Footer() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg transition"
+        aria-label="WhatsApp Enquiry"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 inline-flex items-center gap-2 p-3.5 sm:px-4 sm:py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-lg transition"
       >
-        <MessageCircle className="w-4 h-4" />
-        <span>WhatsApp Enquiry</span>
+        <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4 shrink-0" />
+        <span className="hidden sm:inline">WhatsApp Enquiry</span>
       </a>
     </footer>
   );

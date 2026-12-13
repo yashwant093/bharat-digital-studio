@@ -11,28 +11,28 @@ export default function ContactQuotationPage() {
   });
 
   return (
-    <div className="pb-14">
-      <section className="bg-stone-950 text-white py-12 sm:py-16 px-4 sm:px-6">
+    <div className="pb-12 sm:pb-14 overflow-x-hidden">
+      <section className="bg-stone-950 text-white py-10 sm:py-16 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto space-y-3">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+          <span className="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
             {STUDIO_CONFIG.established} • {STUDIO_CONFIG.city}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold">
+          <h1 className="text-2xl sm:text-4xl font-bold">
             Contact & Online Quotation
           </h1>
-          <p className="text-stone-300 text-sm sm:text-base max-w-2xl">
+          <p className="text-stone-300 text-xs sm:text-base max-w-2xl leading-relaxed">
             Visit our studio in Sojat main bazar or connect directly via phone, email, or WhatsApp.
           </p>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm space-y-5">
-          <h2 className="text-xl font-bold text-stone-900">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-5">
+          <h2 className="text-lg sm:text-xl font-bold text-stone-900">
             {STUDIO_CONFIG.brandName}
           </h2>
 
-          <div className="space-y-4 text-sm text-stone-700">
+          <div className="space-y-4 text-xs sm:text-sm text-stone-700">
             <a
               href={STUDIO_CONFIG.mapQueryUrl}
               target="_blank"
@@ -43,9 +43,11 @@ export default function ContactQuotationPage() {
               <div>
                 <p className="font-semibold text-stone-900">Studio Address</p>
                 <p>{STUDIO_CONFIG.address}</p>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  Plus Code: {STUDIO_CONFIG.plusCode}
-                </p>
+                {STUDIO_CONFIG.plusCode && (
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Plus Code: {STUDIO_CONFIG.plusCode}
+                  </p>
+                )}
               </div>
             </a>
 
@@ -65,9 +67,9 @@ export default function ContactQuotationPage() {
               className="flex items-start gap-3 hover:text-amber-900 transition"
             >
               <Mail className="w-5 h-5 text-amber-800 shrink-0 mt-0.5" />
-              <div>
+              <div className="min-w-0">
                 <p className="font-semibold text-stone-900">Email</p>
-                <p>{STUDIO_CONFIG.email}</p>
+                <p className="break-all">{STUDIO_CONFIG.email}</p>
               </div>
             </a>
 
@@ -80,14 +82,14 @@ export default function ContactQuotationPage() {
             </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 shrink-0" />
               <span>WhatsApp Now</span>
             </a>
 
@@ -95,19 +97,19 @@ export default function ContactQuotationPage() {
               href={STUDIO_CONFIG.mapQueryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 text-sm font-semibold transition"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs sm:text-sm font-semibold transition"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
               <span>Open in Google Maps</span>
             </a>
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm min-h-[340px]">
+        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm min-h-[260px] sm:min-h-[340px]">
           <iframe
             title="Bharat Digital Studio Sojat Map"
             src={STUDIO_CONFIG.mapEmbedUrl}
-            className="w-full h-full min-h-[340px] border-0"
+            className="w-full h-full min-h-[260px] sm:min-h-[340px] border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />

@@ -29,7 +29,7 @@ function AnimatedCategoryCard({ mod, previewPhoto }) {
     >
       <div>
         {previewPhoto && (
-          <div className="overflow-hidden h-48 bg-stone-200">
+          <div className="overflow-hidden h-44 sm:h-48 bg-stone-200">
             <img
               src={previewPhoto.image}
               alt={mod.title}
@@ -39,18 +39,22 @@ function AnimatedCategoryCard({ mod, previewPhoto }) {
             />
           </div>
         )}
-        <div className="p-5">
-          <h3 className="text-lg font-bold text-stone-900">{mod.title}</h3>
-          <p className="text-sm text-stone-600 mt-1.5 leading-relaxed">{mod.shortDesc}</p>
+        <div className="p-4 sm:p-5">
+          <h3 className="text-base sm:text-lg font-bold text-stone-900">
+            {mod.title}
+          </h3>
+          <p className="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+            {mod.shortDesc}
+          </p>
         </div>
       </div>
-      <div className="px-5 pb-5">
+      <div className="px-4 sm:px-5 pb-4 sm:pb-5">
         <Link
           to={mod.path}
-          className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-amber-900 hover:text-white text-stone-900 font-semibold text-sm transition"
+          className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-amber-900 hover:text-white text-stone-900 font-semibold text-xs sm:text-sm transition"
         >
           <span>Open {mod.navLabel} Gallery</span>
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 shrink-0" />
         </Link>
       </div>
     </div>
@@ -69,40 +73,40 @@ export default function HomePage({ onSelectPackage }) {
   });
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Hero Section with Main Hero Background + 2 Showcase Images */}
-      <section className="relative bg-stone-950 text-white py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+      <section className="relative bg-stone-950 text-white py-10 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
         <img
           src={HERO_BG_IMAGE}
           alt="Bharat Digital Studio Wedding Hero"
           referrerPolicy="no-referrer"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-40 animate-ken-burns pointer-events-none select-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/80 to-stone-950/55 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-950/95 via-stone-950/85 to-stone-950/60 pointer-events-none" />
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-5">
             <div className="flex flex-wrap items-center gap-2 animate-fade-up">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-xs">
-                <Award className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-xs">
+                <Award className="w-3.5 h-3.5 shrink-0" />
                 <span>{STUDIO_CONFIG.established}</span>
               </span>
               <a
                 href={STUDIO_CONFIG.mapQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-stone-200 hover:bg-white/20 backdrop-blur-xs transition"
+                className="inline-flex items-start sm:items-center gap-1.5 px-3 py-1 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-medium bg-white/10 text-stone-200 hover:bg-white/20 backdrop-blur-xs transition leading-snug"
               >
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
                 <span>{STUDIO_CONFIG.address}</span>
               </a>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight animate-fade-up-delay-1">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight animate-fade-up-delay-1">
               {STUDIO_CONFIG.brandName}
             </h1>
 
-            <p className="text-stone-200 text-base sm:text-lg max-w-2xl leading-relaxed animate-fade-up-delay-2">
+            <p className="text-stone-200 text-sm sm:text-lg max-w-2xl leading-relaxed animate-fade-up-delay-2">
               Classic, clean, and dependable photography & studio services in Sojat—covering{" "}
               <strong className="text-white">Weddings</strong>,{" "}
               <strong className="text-white">Pre-Wedding Films</strong>,{" "}
@@ -111,20 +115,20 @@ export default function HomePage({ onSelectPackage }) {
               <strong className="text-white">Baby & Kids Shoots</strong>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 animate-fade-up-delay-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1 animate-fade-up-delay-2">
               <a
                 href="#categories"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-95 text-white font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
               >
                 <span>Explore Galleries</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </a>
 
               <a
                 href={`tel:${STUDIO_CONFIG.phoneRaw}`}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-semibold text-xs sm:text-sm border border-white/20 backdrop-blur-xs whitespace-nowrap transition"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white font-semibold text-xs sm:text-sm border border-white/20 backdrop-blur-xs whitespace-nowrap transition"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Call Studio</span>
               </a>
 
@@ -132,9 +136,9 @@ export default function HomePage({ onSelectPackage }) {
                 href={waEnquiryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>WhatsApp Enquiry</span>
               </a>
 
@@ -147,14 +151,14 @@ export default function HomePage({ onSelectPackage }) {
                     message: "",
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white text-stone-900 hover:bg-stone-100 active:scale-95 font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white text-stone-900 hover:bg-stone-100 active:scale-95 font-semibold text-xs sm:text-sm whitespace-nowrap shadow-md transition"
               >
                 <span>Get Quotation</span>
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4 max-w-md mx-auto lg:max-w-none w-full">
             <div className="rounded-2xl aspect-[3/4] overflow-hidden bg-stone-900 border-2 border-white/25 shadow-2xl">
               <img
                 src={HERO_CARD_1}
@@ -163,7 +167,7 @@ export default function HomePage({ onSelectPackage }) {
                 className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
               />
             </div>
-            <div className="rounded-2xl aspect-[3/4] overflow-hidden bg-stone-900 border-2 border-white/25 shadow-2xl mt-6">
+            <div className="rounded-2xl aspect-[3/4] overflow-hidden bg-stone-900 border-2 border-white/25 shadow-2xl sm:mt-6">
               <img
                 src={HERO_CARD_2}
                 alt="Bharat Digital Studio Showcase 2"
@@ -177,41 +181,41 @@ export default function HomePage({ onSelectPackage }) {
 
       <section
         ref={statsRef}
-        className={`bg-amber-950 text-amber-50 py-8 px-4 sm:px-6 border-y border-amber-900/60 reveal-card ${
+        className={`bg-amber-950 text-amber-50 py-7 sm:py-8 px-4 sm:px-6 border-y border-amber-900/60 reveal-card ${
           statsVisible ? "is-visible" : ""
         }`}
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 text-center">
           <div>
-            <p className="text-2xl sm:text-3xl font-bold text-amber-300">2003</p>
+            <p className="text-xl sm:text-3xl font-bold text-amber-300">2003</p>
             <p className="text-xs sm:text-sm text-amber-100/80 mt-0.5">Established Year</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-bold text-amber-300">{yearsCount}+</p>
+            <p className="text-xl sm:text-3xl font-bold text-amber-300">{yearsCount}+</p>
             <p className="text-xs sm:text-sm text-amber-100/80 mt-0.5">Years of Experience</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-bold text-amber-300">5</p>
+            <p className="text-xl sm:text-3xl font-bold text-amber-300">5</p>
             <p className="text-xs sm:text-sm text-amber-100/80 mt-0.5">Dedicated Galleries</p>
           </div>
           <div>
-            <p className="text-2xl sm:text-3xl font-bold text-amber-300">Sojat</p>
+            <p className="text-xl sm:text-3xl font-bold text-amber-300">Sojat</p>
             <p className="text-xs sm:text-sm text-amber-100/80 mt-0.5">Rajpol Gate, Main Bazar</p>
           </div>
         </div>
       </section>
 
-      <section id="categories" className="py-14 px-4 sm:px-6 max-w-7xl mx-auto">
-        <div className="mb-8">
+      <section id="categories" className="py-10 sm:py-14 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="mb-6 sm:mb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-amber-800">
             Separate Category Galleries
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+          <h2 className="text-xl sm:text-3xl font-bold text-stone-900 mt-1">
             Photography & Studio Categories
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {MODULES.map((mod) => {
             const previewPhoto = GALLERY_ITEMS.find((g) => g.moduleId === mod.id);
             return (
