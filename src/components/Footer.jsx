@@ -1,0 +1,133 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { MapPin, Phone, Mail, MessageCircle, Instagram, Facebook, Youtube } from "lucide-react";
+import { MODULES, STUDIO_CONFIG } from "../data/studioData";
+import { buildWhatsAppUrl } from "../utils/leadsStorage";
+
+export default function Footer() {
+  const waUrl = buildWhatsAppUrl(STUDIO_CONFIG.whatsappNumber, {
+    name: "Client",
+    shootType: "Studio Enquiry",
+    message: "Hello Bharat Digital Studio (Since 2003), I visited your website.",
+  });
+
+  return (
+    <footer className="bg-stone-950 text-stone-300 border-t border-stone-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-white">{STUDIO_CONFIG.brandName}</h3>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+            {STUDIO_CONFIG.established} • {STUDIO_CONFIG.city}
+          </p>
+          <p className="text-sm text-stone-400 leading-relaxed">
+            {STUDIO_CONFIG.tagline}
+          </p>
+          <div className="flex items-center gap-3 pt-1">
+            {STUDIO_CONFIG.socialLinks.instagram && (
+              <a
+                href={STUDIO_CONFIG.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="p-2 rounded-lg bg-white/5 hover:bg-amber-700 text-stone-200 transition"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+            )}
+            {STUDIO_CONFIG.socialLinks.facebook && (
+              <a
+                href={STUDIO_CONFIG.socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="p-2 rounded-lg bg-white/5 hover:bg-amber-700 text-stone-200 transition"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+            )}
+            {STUDIO_CONFIG.socialLinks.youtube && (
+              <a
+                href={STUDIO_CONFIG.socialLinks.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="p-2 rounded-lg bg-white/5 hover:bg-amber-700 text-stone-200 transition"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
+            Photography & Studio Modules
+          </h4>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <Link to="/" className="hover:text-amber-300 transition">
+                Home
+              </Link>
+            </li>
+            {MODULES.map((mod) => (
+              <li key={mod.id}>
+                <Link to={mod.path} className="hover:text-amber-300 transition">
+                  {mod.title}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/contact-quotation" className="hover:text-amber-300 transition">
+                Contact & Quotation
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-3 text-sm">
+          <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-3">
+            Visit & Contact Studio
+          </h4>
+          <a
+            href={STUDIO_CONFIG.mapQueryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-2.5 hover:text-amber-300 transition"
+          >
+            <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+            <span>{STUDIO_CONFIG.address}</span>
+          </a>
+          <a
+            href={`tel:${STUDIO_CONFIG.phoneRaw}`}
+            className="flex items-center gap-2.5 hover:text-amber-300 transition"
+          >
+            <Phone className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>{STUDIO_CONFIG.phoneDisplay}</span>
+          </a>
+          <a
+            href={`mailto:${STUDIO_CONFIG.email}`}
+            className="flex items-center gap-2.5 hover:text-amber-300 transition"
+          >
+            <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>{STUDIO_CONFIG.email}</span>
+          </a>
+        </div>
+      </div>
+
+      <div className="border-t border-stone-900 py-4 px-4 sm:px-6 text-center text-xs text-stone-500">
+        © {new Date().getFullYear()} {STUDIO_CONFIG.brandName} ({STUDIO_CONFIG.established}). All rights reserved.
+      </div>
+
+      {/* Floating WhatsApp Quick Action */}
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg transition"
+      >
+        <MessageCircle className="w-4 h-4" />
+        <span>WhatsApp Enquiry</span>
+      </a>
+    </footer>
+  );
+}
