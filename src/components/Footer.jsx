@@ -1,28 +1,51 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, MessageCircle, Instagram, Facebook, Youtube } from "lucide-react";
 import { MODULES, STUDIO_CONFIG } from "../data/studioData";
 import { buildWhatsAppUrl } from "../utils/leadsStorage";
 
 export default function Footer() {
+  const [logoError, setLogoError] = useState(false);
+
   const waUrl = buildWhatsAppUrl(STUDIO_CONFIG.whatsappNumber, {
     name: "Client",
     shootType: "Studio Enquiry",
     message: "Hello Bharat Digital Studio (Since 2003), I visited your website.",
   });
 
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="bg-stone-950 text-stone-300 border-t border-stone-800 pb-16 sm:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-8">
-        <div className="space-y-3">
-          <h3 className="text-lg font-bold text-white">{STUDIO_CONFIG.brandName}</h3>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="flex flex-col items-center text-center space-y-3">
+          <Link
+            to="/"
+            onClick={handleScrollTop}
+            aria-label={`${STUDIO_CONFIG.brandName} - Back to Home`}
+            className="inline-flex items-center justify-center focus:outline-none hover:opacity-90 active:scale-95 transition"
+          >
+            {!logoError ? (
+              <img
+                src="/images/logo.png"
+                alt={STUDIO_CONFIG.brandName}
+                onError={() => setLogoError(true)}
+                className="h-20 sm:h-24 w-auto max-w-[300px] sm:max-w-[360px] object-contain invert brightness-0 mx-auto select-none"
+              />
+            ) : (
+              <h3 className="text-xl font-bold text-white">{STUDIO_CONFIG.brandName}</h3>
+            )}
+          </Link>
+
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
             {STUDIO_CONFIG.established} • {STUDIO_CONFIG.city}
           </p>
-          <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
+          <p className="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-sm">
             {STUDIO_CONFIG.tagline}
           </p>
-          <div className="flex items-center gap-3 pt-1">
+          <div className="flex items-center justify-center gap-3 pt-1">
             {STUDIO_CONFIG.socialLinks.instagram && (
               <a
                 href={STUDIO_CONFIG.socialLinks.instagram}
@@ -65,19 +88,19 @@ export default function Footer() {
           </h4>
           <ul className="space-y-2 text-xs sm:text-sm">
             <li>
-              <Link to="/" className="hover:text-amber-300 transition">
+              <Link to="/" onClick={handleScrollTop} className="hover:text-amber-300 transition">
                 Home
               </Link>
             </li>
             {MODULES.map((mod) => (
               <li key={mod.id}>
-                <Link to={mod.path} className="hover:text-amber-300 transition">
+                <Link to={mod.path} onClick={handleScrollTop} className="hover:text-amber-300 transition">
                   {mod.title}
                 </Link>
               </li>
             ))}
             <li>
-              <Link to="/contact-quotation" className="hover:text-amber-300 transition">
+              <Link to="/contact-quotation" onClick={handleScrollTop} className="hover:text-amber-300 transition">
                 Contact & Quotation
               </Link>
             </li>

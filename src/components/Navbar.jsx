@@ -8,6 +8,7 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,7 +36,7 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 backdrop-blur-md border-b transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${
         scrolled
           ? "bg-white/95 border-stone-300 shadow-sm"
           : "bg-[#faf7f2]/95 border-stone-200"
@@ -49,59 +50,23 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
         <Link
           to="/"
           onClick={handleNavClick}
-          className="flex items-center shrink-0 focus:outline-none"
+          className="flex items-center min-w-0 shrink-0 focus:outline-none"
           aria-label={STUDIO_CONFIG.brandName}
         >
-          <svg
-            viewBox="0 0 330 56"
-            className={`w-auto max-w-[180px] sm:max-w-[230px] lg:max-w-[260px] select-none transition-all duration-300 ${
-              scrolled ? "h-8 sm:h-9 lg:h-10" : "h-9 sm:h-11 lg:h-12"
-            }`}
-            role="img"
-            aria-label="Bharat Digital Studio"
-          >
-            <text
-              x="2"
-              y="26"
-              fill="#78350f"
-              fontFamily="Georgia, 'Times New Roman', serif"
-              fontWeight="700"
-              fontSize="23"
-              letterSpacing="0.6"
-            >
-              BHARAT
-            </text>
-            <text
-              x="114"
-              y="26"
-              fill="#1c1917"
-              fontFamily="Inter, system-ui, sans-serif"
-              fontWeight="700"
-              fontSize="20"
-              letterSpacing="0.8"
-            >
-              DIGITAL STUDIO
-            </text>
-            <line
-              x1="2"
-              y1="34"
-              x2="324"
-              y2="34"
-              stroke="#d97706"
-              strokeWidth="1.5"
+          {!logoError ? (
+            <img
+              src="/images/logo.png"
+              alt={STUDIO_CONFIG.brandName}
+              onError={() => setLogoError(true)}
+              className={`w-auto max-w-[240px] sm:max-w-[320px] lg:max-w-[380px] object-contain mix-blend-multiply select-none transition-all duration-300 ${
+                scrolled ? "h-8 sm:h-9 lg:h-10" : "h-9 sm:h-10 lg:h-11"
+              }`}
             />
-            <text
-              x="2"
-              y="48"
-              fill="#92400e"
-              fontFamily="Inter, system-ui, sans-serif"
-              fontWeight="600"
-              fontSize="10.5"
-              letterSpacing="2"
-            >
-              ESTABLISHED SINCE 2003 • SOJAT CITY
-            </text>
-          </svg>
+          ) : (
+            <span className="font-serif font-bold text-base sm:text-xl text-stone-900 tracking-wide truncate">
+              {STUDIO_CONFIG.brandName}
+            </span>
+          )}
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -127,7 +92,7 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
           </NavLink>
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Saved Leads button temporarily hidden — uncomment when ready to use */}
           {/*
           <button

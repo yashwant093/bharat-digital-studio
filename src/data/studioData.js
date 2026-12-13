@@ -20,9 +20,9 @@ export const STUDIO_CONFIG = {
     encodeURIComponent("Rajpol gate, inside main bazar, Sojat, Rajasthan 306104") +
     "&z=17&output=embed",
   socialLinks: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
+    instagram: "https://www.instagram.com/bharat_studio505?fqnt=M3o1a2phM3J5dmN0",
+    facebook: "https://www.facebook.com/KhokharStudio",
+    youtube: "https://youtube.com/@bharatsojat746?si=41piC-2Dh8XNElOx",
   },
 };
 
