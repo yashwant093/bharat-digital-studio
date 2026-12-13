@@ -18,7 +18,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-stone-950 text-stone-300 border-t border-stone-800 pb-16 sm:pb-0">
+    <footer className="relative w-full bg-stone-950 text-stone-300 border-t border-stone-800 pb-16 sm:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="flex flex-col items-center text-center space-y-3">
           <Link

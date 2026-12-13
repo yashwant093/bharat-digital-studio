@@ -7,16 +7,11 @@ import { MODULES, STUDIO_CONFIG } from "../data/studioData";
 export default function Navbar({ leadsCount, onOpenLeads }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 18);
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min((y / docHeight) * 100, 100) : 0);
+      setScrolled(window.scrollY > 18);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -36,14 +31,14 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 backdrop-blur-md transition-all duration-300 ${
         scrolled
-          ? "bg-white/95 border-stone-300 shadow-sm"
-          : "bg-[#faf7f2]/95 border-stone-200"
+          ? "bg-white/95 shadow-sm"
+          : "bg-[#faf7f2]/95"
       }`}
     >
       <div
-        className={`max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-3 transition-all duration-300 ${
+        className={`max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ${
           scrolled ? "h-14" : "h-16"
         }`}
       >
@@ -58,7 +53,7 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
               src="/images/logo.png"
               alt={STUDIO_CONFIG.brandName}
               onError={() => setLogoError(true)}
-              className={`w-auto max-w-[240px] sm:max-w-[320px] lg:max-w-[380px] object-contain mix-blend-multiply select-none transition-all duration-300 ${
+              className={`w-auto max-w-[165px] sm:max-w-[320px] lg:max-w-[380px] object-contain mix-blend-multiply select-none transition-all duration-300 ${
                 scrolled ? "h-8 sm:h-9 lg:h-10" : "h-9 sm:h-10 lg:h-11"
               }`}
             />
@@ -117,13 +112,6 @@ export default function Navbar({ leadsCount, onOpenLeads }) {
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
-
-      <div className="h-[2px] w-full bg-stone-200/60">
-        <div
-          className="h-full bg-amber-700 transition-[width] duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
       </div>
 
       {mobileMenuOpen && (

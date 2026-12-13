@@ -37,7 +37,7 @@ export default function App() {
         ? matchedModule.title
         : "Wedding Photography & Videography",
       packageName: "",
-      message: `Quotation reference: ${item.title} (${item.category} - ${item.location})`,
+      message: `Quotation reference: ${item.title} (${item.category} -${item.location})`,
     });
     const el = document.getElementById("quotation");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -53,11 +53,16 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-[68px] sm:pt-[74px]">
         <Routes>
           <Route
             path="/"
-            element={<HomePage onSelectPackage={setBookingPrefill} />}
+            element={
+              <HomePage
+                onOpenLightbox={handleOpenLightbox}
+                onSelectPackage={setBookingPrefill}
+              />
+            }
           />
           {MODULES.map((mod) => (
             <Route
@@ -75,7 +80,12 @@ export default function App() {
           <Route path="/contact-quotation" element={<ContactQuotationPage />} />
           <Route
             path="*"
-            element={<HomePage onSelectPackage={setBookingPrefill} />}
+            element={
+              <HomePage
+                onOpenLightbox={handleOpenLightbox}
+                onSelectPackage={setBookingPrefill}
+              />
+            }
           />
         </Routes>
 
